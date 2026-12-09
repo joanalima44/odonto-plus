@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Conta - OdontoPlus</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .card{
+            background:white;
+            width:450px;
+            padding:45px;
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,.10);
+        }
+
+        h1{
+            text-align:center;
+            color:#1e3a5f;
+            margin-bottom:10px;
+            font-size:36px;
+        }
+
+        p{
+            text-align:center;
+            color:#666;
+            margin-bottom:35px;
+        }
+
+        .form-group{
+            display:flex;
+            flex-direction:column;
+            margin-bottom:20px;
+        }
+
+        label{
+            color:#1e3a5f;
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+
+        input{
+            padding:14px;
+            border:1px solid #d0d7de;
+            border-radius:10px;
+            font-size:15px;
+            transition:.3s;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#1e3a5f;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:10px;
+            background:#1e3a5f;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        button:hover{
+            background:#29598d;
+        }
+
+        .login{
+            margin-top:25px;
+            text-align:center;
+        }
+
+        .login a{
+            color:#1e3a5f;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .voltar{
+            margin-top:25px;
+            text-align:center;
+        }
+
+        .voltar a{
+            color:#777;
+            text-decoration:none;
+        }
+
+        .notificacao {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            min-width: 320px;
+            max-width: 400px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,.15);
+            z-index: 9999;
+            animation: aparecer .4s ease;
+            border-left: 5px solid;
+        }
+
+        .notificacao.sucesso {
+            border-color: #28a745;
+        }
+
+        .notificacao.erro {
+            border-color: #dc3545;
+        }
+
+        .notificacao.aviso {
+            border-color: #e0a800;
+        }
+
+        .notificacao .icone {
+            font-size: 25px;
+        }
+
+        .notificacao .mensagem {
+            flex: 1;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .notificacao button {
+            width: auto;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .notificacao .fechar {
+            border: none;
+            background: none;
+            font-size: 20px;
+            color: #888;
+            cursor: pointer;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes desaparecer {
+            to {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>
+        🦷 OdontoPlus
+    </h1>
+    <p>
+        Crie sua conta e comece a organizar sua clínica
+    </p>
+    <form id="cadastroForm" novalidate>
+        <div class="form-group">
+            <label>
+                Nome do Consultório
+            </label>
+            <input
+                type="text"
+                id="nome_consultorio"
+                required
+            >
+        </div>
+        <div class="form-group">
+            <label>
+                Email
+            </label>
+            <input
+                type="email"
+                id="email"
+                required
+            >
+        </div>
+        <div class="form-group">
+            <label>
+                Senha
+            </label>
+            <input
+                type="password"
+                id="senha"
+                minlength="6"
+                required
+            >
+        </div>
+        <button type="submit">
+            Criar Conta
+        </button>
+    </form>
+    <div class="login">
+        Já possui uma conta?
+        <a href="/login_page">
+            Fazer Login
+        </a>
+    </div>
+    <div class="voltar">
+        <a href="/">
+            ← Voltar para página inicial
+        </a>
+    </div>
+</div>
+<script>
+function mostrarNotificacao(mensagem, tipo = "sucesso") {
+
+    const antiga = document.querySelector(".notificacao");
+
+    if (antiga) antiga.remove();
+
+    const notificacao = document.createElement("div");
+    notificacao.className = "notificacao " + tipo;
+
+    const icone = document.createElement("span");
+    icone.className = "icone";
+
+    if (tipo === "aviso") {
+        icone.textContent = "⚠️";
+    } else if (tipo === "erro") {
+        icone.textContent = "❌";
+    } else {
+        icone.textContent = "✅";
+    }
+
+    const texto = document.createElement("div");
+    texto.className = "mensagem";
+    texto.textContent = mensagem;
+
+    const fechar = document.createElement("button");
+    fechar.className = "fechar";
+    fechar.textContent = "×";
+    fechar.onclick = () => notificacao.remove();
+
+    notificacao.appendChild(icone);
+    notificacao.appendChild(texto);
+    notificacao.appendChild(fechar);
+
+    document.body.appendChild(notificacao);
+
+    setTimeout(() => {
+        notificacao.style.animation = "desaparecer .4s ease forwards";
+        setTimeout(() => notificacao.remove(), 400);
+    }, 4000);
+}
+
+document.getElementById("cadastroForm").addEventListener(
+    "submit",
+    async function(e) {
+        e.preventDefault();
+
+        const nome = document.getElementById("nome_consultorio").value;
+        const email = document.getElementById("email").value;
+        const senha = document.getElementById("senha").value;
+
+        if (senha.length < 6) {
+            mostrarNotificacao(
+                "A senha deve ter pelo menos 6 caracteres!",
+                "aviso"
+            );
+            return;
+        }
+
+        try {
+            const resposta = await fetch("/usuarios", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    nome_consultorio: nome,
+                    email: email,
+                    senha: senha
+                })
+            });
+
+            const dados = await resposta.json();
+
+            if (!resposta.ok) {
+                mostrarNotificacao(
+                    dados.msg || "Não foi possível criar a conta.",
+                    "erro"
+                );
+                return;
+            }
+
+            mostrarNotificacao(
+                "Conta criada com sucesso!",
+                "sucesso"
+            );
+
+            setTimeout(() => {
+                window.location.href = "/login_page";
+            }, 1500);
+
+        } catch (erro) {
+            mostrarNotificacao(
+                "Erro de comunicação com o servidor.",
+                "erro"
+            );
+        }
+    }
+);
+</script>
+</body>
+</html>

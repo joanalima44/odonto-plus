@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>OdontoPlus - Dashboard</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+        }
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:#1e3a5f;
+            color:white;
+            position:fixed;
+            padding:30px;
+        }
+
+        .sidebar h2{
+            margin-bottom:40px;
+            text-align:center;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:15px;
+            border-radius:8px;
+            margin-bottom:10px;
+            transition:.3s;
+        }
+
+        .sidebar a:hover{
+            background:#2d527f;
+        }
+
+        .conteudo{
+            margin-left:250px;
+            width:100%;
+            padding:40px;
+        }
+
+        .titulo{
+            margin-bottom:30px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0px 3px 10px rgba(0,0,0,.1);
+        }
+
+        .card h3{
+            color:#666;
+            margin-bottom:15px;
+        }
+
+        .numero{
+            font-size:40px;
+            font-weight:bold;
+            color:#1e3a5f;
+        }
+
+        table{
+            width:100%;
+            margin-top:40px;
+            border-collapse:collapse;
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0px 3px 10px rgba(0,0,0,.1);
+        }
+
+        .ver{
+            background:#27ae60;
+            color:white;
+            text-decoration:none;
+            padding:8px 12px;
+            border-radius:6px;
+        }
+
+        th{
+            background:#1e3a5f;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>🦷 OdontoPlus</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/pacientes">Pacientes</a>
+    <a href="/consultas_page">Consultas</a>
+    <a href="/cadastro_consulta">Nova Consulta</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/logout">Sair</a>
+</div>
+<div class="conteudo">
+    <div class="titulo">
+        <h1>Bem-vindo!</h1>
+        <p>{{ session['usuario_nome'] }}</p>
+    </div>
+    <div class="cards">
+        <div class="card">
+            <h3>Pacientes cadastrados</h3>
+            <div class="numero">
+                {{ pacientes }}
+            </div>
+        </div>
+        <div class="card">
+            <h3>Consultas</h3>
+            <div class="numero">
+                {{ consultas }}
+            </div>
+        </div>
+    </div>
+    <table>
+        <div class="agenda">
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    Horário
+                </th>
+                <th>
+                    Paciente
+                </th>
+                <th>
+                    Dentista
+                </th>
+                <th>
+                    Procedimento
+                </th>
+                <th>
+                    Status
+                </th>
+                <th>
+                    Ações
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if consultas_hoje %}
+                {% for consulta in consultas_hoje %}
+                <tr>
+                    <td>
+                        {{ consulta.hora }}
+                    </td>
+                    <td>
+                        {{ consulta.paciente.nome }}
+                    </td>
+                    <td>
+                        {{ consulta.dentista.nome }}
+                    </td>
+                    <td>
+                        {{ consulta.procedimento }}
+                    </td>
+                    <td>
+                        {{ consulta.status }}
+                    </td>
+                    <td>
+                        <a
+                            href="/consulta/{{ consulta.id }}"
+                            class="ver"
+                        >
+                            Ver
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td
+                        colspan="6"
+                        style="text-align:center;padding:30px;"
+                    >
+                        Nenhuma consulta agendada para hoje.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+    </table>
+</div>
+</body>
+</html>

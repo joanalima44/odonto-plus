@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Consulta</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+        }
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:#1e3a5f;
+            position:fixed;
+            padding:30px;
+        }
+
+        .sidebar h2{
+            color:white;
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:15px;
+            border-radius:8px;
+            margin-bottom:10px;
+            transition:.3s;
+        }
+
+        .sidebar a:hover{
+            background:#29598d;
+        }
+
+        .conteudo{
+            margin-left:250px;
+            width:100%;
+            padding:40px;
+        }
+
+        .card{
+            max-width:850px;
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,.08);
+        }
+
+        h1{
+            color:#1e3a5f;
+            margin-bottom:30px;
+        }
+
+        .form-group{
+            display:flex;
+            flex-direction:column;
+            margin-bottom:20px;
+        }
+
+        .form-group label{
+            margin-bottom:8px;
+            font-weight:bold;
+            color:#1e3a5f;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea{
+            padding:12px;
+            border:1px solid #d0d7de;
+            border-radius:8px;
+            font-size:15px;
+        }
+
+        textarea{
+            resize:vertical;
+            min-height:120px;
+        }
+
+        .linha{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+        }
+
+        .btn{
+            margin-top:20px;
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:10px;
+            background:#1e3a5f;
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .btn:hover{
+            background:#29598d;
+        }
+
+        .notificacao {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            min-width: 320px;
+            max-width: 400px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,.15);
+            z-index: 9999;
+            animation: aparecer .4s ease;
+            border-left: 5px solid;
+        }
+
+        .notificacao.sucesso {
+            border-color: #28a745;
+        }
+
+        .notificacao.erro {
+            border-color: #dc3545;
+        }
+
+        .notificacao.aviso {
+            border-color: #e0a800;
+        }
+
+        .notificacao .icone {
+            font-size: 25px;
+        }
+
+        .notificacao .mensagem {
+            flex: 1;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .notificacao .fechar {
+            border: none;
+            background: none;
+            font-size: 20px;
+            color: #888;
+            cursor: pointer;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes desaparecer {
+            to {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>🦷 OdontoPlus</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/pacientes">Pacientes</a>
+    <a href="/consultas_page">Consultas</a>
+    <a href="/cadastro_consulta">Nova Consulta</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/logout">Sair</a>
+</div>
+<div class="conteudo">
+    <div class="card">
+        <h1>
+            Nova Consulta
+        </h1>
+        <form id="consultaForm">
+            <div class="form-group">
+                <label>
+                    Paciente
+                </label>
+                <select id="paciente_id">
+                    {% for paciente in pacientes %}
+                    <option value="{{ paciente.id }}">
+                        {{ paciente.nome }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>
+                    Dentista
+                </label>
+                <select id="dentista_id">
+                    {% for dentista in dentistas %}
+                    <option value="{{ dentista.id }}">
+                        {{ dentista.nome }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="linha">
+                <div class="form-group">
+                    <label>
+                        Data
+                    </label>
+                    <input
+                        type="date"
+                        id="data"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label>
+                        Hora
+                    </label>
+                    <input
+                        type="time"
+                        id="hora"
+                        required
+                    >
+                </div>
+            </div>
+            <div class="form-group">
+                <label>
+                    Procedimento
+                </label>
+                <input
+                    type="text"
+                    id="procedimento"
+                >
+            </div>
+            <div class="form-group">
+                <label>
+                    Status
+                </label>
+                <select id="status">
+                    <option>
+                        Agendada
+                    </option>
+                    <option>
+                        Confirmada
+                    </option>
+                    <option>
+                        Finalizada
+                    </option>
+                    <option>
+                        Cancelada
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>
+                    Observações
+                </label>
+                <textarea id="observacoes"></textarea>
+            </div>
+            <button
+                class="btn"
+                type="submit"
+            >
+                📅 Agendar Consulta
+            </button>
+        </form>
+    </div>
+</div>
+<script>
+function mostrarNotificacao(mensagem, tipo = "sucesso") {
+
+    const antiga = document.querySelector(".notificacao");
+
+    if (antiga) {
+        antiga.remove();
+    }
+
+    const notificacao = document.createElement("div");
+    notificacao.className = "notificacao " + tipo;
+
+    let icone = "✅";
+
+    if (tipo === "erro") {
+        icone = "❌";
+    } else if (tipo === "aviso") {
+        icone = "⚠️";
+    }
+
+    const simbolo = document.createElement("span");
+    simbolo.className = "icone";
+    simbolo.textContent = icone;
+
+    const texto = document.createElement("div");
+    texto.className = "mensagem";
+    texto.textContent = mensagem;
+
+    const fechar = document.createElement("button");
+    fechar.className = "fechar";
+    fechar.textContent = "×";
+    fechar.onclick = () => notificacao.remove();
+
+    notificacao.appendChild(simbolo);
+    notificacao.appendChild(texto);
+    notificacao.appendChild(fechar);
+
+    document.body.appendChild(notificacao);
+
+    setTimeout(() => {
+        notificacao.style.animation = "desaparecer .4s ease forwards";
+
+        setTimeout(() => notificacao.remove(), 400);
+    }, 4000);
+}
+
+
+document.getElementById("consultaForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    try {
+
+        const resposta = await fetch("/consultas", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                paciente_id: document.getElementById("paciente_id").value,
+                dentista_id: document.getElementById("dentista_id").value,
+                data: document.getElementById("data").value,
+                hora: document.getElementById("hora").value,
+                procedimento: document.getElementById("procedimento").value,
+                status: document.getElementById("status").value,
+                observacoes: document.getElementById("observacoes").value
+
+            })
+
+        });
+
+        const dados = await resposta.json();
+
+        if (resposta.ok) {
+
+            mostrarNotificacao(
+                dados.msg || "Consulta agendada com sucesso!",
+                "sucesso"
+            );
+
+            setTimeout(() => {
+                window.location.href = "/dashboard";
+            }, 1500);
+
+        } else {
+
+            mostrarNotificacao(
+                dados.msg || "Não foi possível agendar a consulta.",
+                "erro"
+            );
+
+        }
+
+    } catch (erro) {
+
+        mostrarNotificacao(
+            "Erro ao conectar com o servidor. Tente novamente.",
+            "erro"
+        );
+
+    }
+
+});
+</script>
+</body>
+</html>

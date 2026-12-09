@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultas</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+        }
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:#1e3a5f;
+            position:fixed;
+            padding:30px;
+        }
+
+        .sidebar h2{
+            color:white;
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:15px;
+            margin-bottom:10px;
+            border-radius:8px;
+            transition:.3s;
+        }
+
+        .sidebar a:hover{
+            background:#29598d;
+        }
+
+        .conteudo{
+            margin-left:250px;
+            width:100%;
+            padding:40px;
+        }
+
+        .topo{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:30px;
+        }
+
+        h1{
+            color:#1e3a5f;
+        }
+
+        .btn-novo{
+            background:#1e3a5f;
+            color:white;
+            text-decoration:none;
+            padding:12px 20px;
+            border-radius:8px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .btn-novo:hover{
+            background:#29598d;
+        }
+
+        .pesquisa{
+            width:100%;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            margin-bottom:25px;
+        }
+
+        table{
+            width:100%;
+            background:white;
+            border-collapse:collapse;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 5px 15px rgba(0,0,0,.08);
+        }
+
+        th{
+            background:#1e3a5f;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #ececec;
+        }
+
+        tr:hover{
+            background:#f8f8f8;
+        }
+
+        .status{
+            padding:6px 12px;
+            border-radius:20px;
+            color:white;
+            font-size:14px;
+        }
+
+        .Agendada{
+            background:#3498db;
+        }
+
+        .Confirmada{
+            background:#27ae60;
+        }
+
+        .Finalizada{
+            background:#7f8c8d;
+        }
+
+        .Cancelada{
+            background:#e74c3c;
+        }
+
+        .acoes{
+            display:flex;
+            justify-content:center;
+            gap:10px;
+        }
+
+        .ver{
+            background:#27ae60;
+            color:white;
+            text-decoration:none;
+            padding:8px 12px;
+            border-radius:6px;
+        }
+
+        .editar{
+            background:#3498db;
+            color:white;
+            text-decoration:none;
+            padding:8px 12px;
+            border-radius:6px;
+        }
+
+        .excluir{
+            background:#e74c3c;
+            color:white;
+            border:none;
+            padding:8px 12px;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .notificacao {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            min-width: 320px;
+            max-width: 400px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,.15);
+            z-index: 9999;
+            animation: aparecer .4s ease;
+            border-left: 5px solid;
+        }
+
+        .notificacao.sucesso {
+            border-color: #28a745;
+        }
+
+        .notificacao.erro {
+            border-color: #dc3545;
+        }
+
+        .notificacao.aviso {
+            border-color: #e0a800;
+        }
+
+        .notificacao .icone {
+            font-size: 25px;
+        }
+
+        .notificacao .mensagem {
+            flex: 1;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .notificacao .fechar {
+            border: none;
+            background: none;
+            font-size: 20px;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .confirmacao {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .confirmacao-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,.2);
+        }
+
+        .confirmacao-card h3 {
+            color: #1e3a5f;
+            margin-bottom: 12px;
+        }
+
+        .confirmacao-card p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .confirmacao-acoes {
+            display: flex;
+            gap: 10px;
+        }
+
+        .confirmacao-acoes button {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-cancelar { background: #7f8c8d; }
+        .btn-confirmar { background: #e74c3c; }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes desaparecer {
+            to {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>🦷 OdontoPlus</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/pacientes">Pacientes</a>
+    <a href="/consultas_page">Consultas</a>
+    <a href="/cadastro_consulta">Nova Consulta</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/logout">Sair</a>
+</div>
+<div class="conteudo">
+    <div class="topo">
+        <h1>
+            Consultas
+        </h1>
+        <a
+            href="/cadastro_consulta"
+            class="btn-novo"
+        >
+            + Nova Consulta
+        </a>
+    </div>
+    <input
+        type="text"
+        id="pesquisa"
+        class="pesquisa"
+        placeholder="Pesquisar consulta..."
+    >
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Hora</th>
+                <th>Paciente</th>
+                <th>Dentista</th>
+                <th>Procedimento</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="tabelaConsultas">
+            {% for consulta in consultas %}
+            <tr>
+                <td>
+                    {{ consulta.data }}
+                </td>
+                <td>
+                    {{ consulta.hora }}
+                </td>
+                <td>
+                    {{ consulta.paciente.nome }}
+                </td>
+                <td>
+                    {{ consulta.dentista.nome }}
+                </td>
+                <td>
+                    {{ consulta.procedimento }}
+                </td>
+                <td>
+                    <span class="status {{ consulta.status }}">
+                        {{ consulta.status }}
+                    </span>
+                </td>
+                <td>
+                    <div class="acoes">
+                        <a
+                           href="/consulta/{{ consulta.id }}"
+                           class="ver"
+                        >
+                            Ver
+                        </a>
+                        <a
+                            href="/editar_consulta/{{ consulta.id }}"
+                            class="editar"
+                        >
+                            Editar
+                        </a>
+                        <button
+                            class="excluir"
+                            onclick="confirmarExclusao({{ consulta.id }})"
+                        >
+                            Excluir
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<script>
+function mostrarNotificacao(mensagem, tipo = "sucesso") {
+
+    const antiga = document.querySelector(".notificacao");
+    if (antiga) antiga.remove();
+
+    const notificacao = document.createElement("div");
+    notificacao.className = "notificacao " + tipo;
+
+    const icone = document.createElement("span");
+    icone.className = "icone";
+
+    if (tipo === "aviso") {
+        icone.textContent = "⚠️";
+    } else if (tipo === "erro") {
+        icone.textContent = "❌";
+    } else {
+        icone.textContent = "✅";
+    }
+
+    const texto = document.createElement("div");
+    texto.className = "mensagem";
+    texto.textContent = mensagem;
+
+    const fechar = document.createElement("button");
+    fechar.className = "fechar";
+    fechar.textContent = "×";
+    fechar.onclick = () => notificacao.remove();
+
+    notificacao.appendChild(icone);
+    notificacao.appendChild(texto);
+    notificacao.appendChild(fechar);
+
+    document.body.appendChild(notificacao);
+
+    setTimeout(() => {
+        if (!notificacao.isConnected) return;
+
+        notificacao.style.animation = "desaparecer .4s ease forwards";
+        setTimeout(() => notificacao.remove(), 400);
+    }, 4000);
+}
+
+document.getElementById("pesquisa").addEventListener("keyup", function() {
+
+    let filtro = this.value.toLowerCase();
+    let linhas = document.querySelectorAll("#tabelaConsultas tr");
+
+    linhas.forEach(function(linha) {
+        let texto = linha.innerText.toLowerCase();
+        linha.style.display = texto.includes(filtro) ? "" : "none";
+    });
+
+});
+
+function confirmarExclusao(id) {
+
+    const antiga = document.querySelector(".confirmacao");
+    if (antiga) antiga.remove();
+
+    const modal = document.createElement("div");
+    modal.className = "confirmacao";
+
+    const card = document.createElement("div");
+    card.className = "confirmacao-card";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = "⚠️ Excluir consulta?";
+
+    const mensagem = document.createElement("p");
+    mensagem.textContent = "Tem certeza de que deseja excluir esta consulta? Esta ação não poderá ser desfeita.";
+
+    const acoes = document.createElement("div");
+    acoes.className = "confirmacao-acoes";
+
+    const cancelar = document.createElement("button");
+    cancelar.className = "btn-cancelar";
+    cancelar.textContent = "Cancelar";
+    cancelar.onclick = () => modal.remove();
+
+    const excluir = document.createElement("button");
+    excluir.className = "btn-confirmar";
+    excluir.textContent = "Excluir";
+    excluir.onclick = async () => {
+        modal.remove();
+        await deletarConsulta(id);
+    };
+
+    acoes.appendChild(cancelar);
+    acoes.appendChild(excluir);
+
+    card.appendChild(titulo);
+    card.appendChild(mensagem);
+    card.appendChild(acoes);
+
+    modal.appendChild(card);
+    document.body.appendChild(modal);
+}
+
+
+async function deletarConsulta(id) {
+
+    try {
+
+        const resposta = await fetch("/consultas/" + id, {
+            method: "DELETE"
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            mostrarNotificacao(
+                dados.msg || "Não foi possível excluir a consulta.",
+                "erro"
+            );
+            return;
+        }
+
+        mostrarNotificacao(
+            dados.msg || "Consulta excluída com sucesso.",
+            "sucesso"
+        );
+
+        setTimeout(() => {
+            location.reload();
+        }, 1200);
+
+    } catch (erro) {
+
+        mostrarNotificacao(
+            "Erro de comunicação com o servidor!",
+            "erro"
+        );
+
+    }
+}
+</script>
+</body>
+</html>

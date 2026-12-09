@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo Funcionário</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+        }
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:#1e3a5f;
+            position:fixed;
+            padding:30px;
+        }
+
+        .sidebar h2{
+            color:white;
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:15px;
+            margin-bottom:10px;
+            border-radius:8px;
+            transition:.3s;
+        }
+
+        .sidebar a:hover{
+            background:#29598d;
+        }
+
+        .conteudo{
+            margin-left:250px;
+            width:100%;
+            padding:40px;
+        }
+
+        .card{
+            max-width:800px;
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,.08);
+        }
+
+        h1{
+            color:#1e3a5f;
+            margin-bottom:30px;
+        }
+
+        .form-group{
+            display:flex;
+            flex-direction:column;
+            margin-bottom:20px;
+        }
+
+        label{
+            margin-bottom:8px;
+            font-weight:bold;
+            color:#1e3a5f;
+        }
+
+        input{
+            padding:12px;
+            border:1px solid #d0d7de;
+            border-radius:8px;
+            font-size:15px;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#1e3a5f;
+        }
+
+        .btn{
+            margin-top:20px;
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:10px;
+            background:#1e3a5f;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .btn:hover{
+            background:#29598d;
+        }
+
+        .notificacao {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            min-width: 320px;
+            max-width: 400px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,.15);
+            z-index: 9999;
+            animation: aparecer .4s ease;
+            border-left: 5px solid;
+        }
+
+        .notificacao.sucesso {
+            border-color: #28a745;
+        }
+
+        .notificacao.erro {
+            border-color: #dc3545;
+        }
+
+        .notificacao.aviso {
+            border-color: #e0a800;
+        }
+
+        .notificacao .icone {
+            font-size: 25px;
+        }
+
+        .notificacao .mensagem {
+            flex: 1;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .notificacao .fechar {
+            border: none;
+            background: none;
+            font-size: 20px;
+            color: #888;
+            cursor: pointer;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes desaparecer {
+            to {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>🦷 OdontoPlus</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/pacientes">Pacientes</a>
+    <a href="/consultas_page">Consultas</a>
+    <a href="/cadastro_consulta">Nova Consulta</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/logout">Sair</a>
+</div>
+<div class="conteudo">
+    <div class="card">
+        <h1>
+            Novo Funcionário
+        </h1>
+        <form id="funcionarioForm">
+            <div class="form-group">
+                <label>
+                    Nome
+                </label>
+                <input
+                    type="text"
+                    id="nome"
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label>
+                    Cargo
+                </label>
+                <input
+                    type="text"
+                    id="cargo"
+                    placeholder="Recepcionista, Auxiliar, Financeiro..."
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label>
+                    Telefone
+                </label>
+                <input
+                    type="text"
+                    id="telefone"
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label>
+                    Email
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    required
+                >
+            </div>
+            <button
+                class="btn"
+                type="submit"
+            >
+                Salvar Funcionário
+            </button>
+        </form>
+    </div>
+</div>
+<script>
+function mostrarNotificacao(mensagem, tipo = "sucesso") {
+
+    const antiga = document.querySelector(".notificacao");
+
+    if (antiga) antiga.remove();
+
+    const notificacao = document.createElement("div");
+    notificacao.className = "notificacao " + tipo;
+
+    const icone = document.createElement("span");
+    icone.className = "icone";
+    icone.textContent = tipo === "erro" ? "❌" : "✅";
+
+    const texto = document.createElement("div");
+    texto.className = "mensagem";
+    texto.textContent = mensagem;
+
+    const fechar = document.createElement("button");
+    fechar.className = "fechar";
+    fechar.textContent = "×";
+    fechar.onclick = () => notificacao.remove();
+
+    notificacao.appendChild(icone);
+    notificacao.appendChild(texto);
+    notificacao.appendChild(fechar);
+
+    document.body.appendChild(notificacao);
+
+    setTimeout(() => {
+        notificacao.style.animation = "desaparecer .4s ease forwards";
+        setTimeout(() => notificacao.remove(), 400);
+    }, 4000);
+}
+
+
+document.getElementById("funcionarioForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    try {
+
+        const resposta = await fetch("/funcionarios", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nome: document.getElementById("nome").value,
+                cargo: document.getElementById("cargo").value,
+                telefone: document.getElementById("telefone").value,
+                email: document.getElementById("email").value
+            })
+        });
+
+        const texto = await resposta.text();
+
+        let dados = {};
+
+        try {
+            dados = JSON.parse(texto);
+        } catch {
+            if (texto.includes("UNIQUE constraint failed")) {
+                dados.msg = "Esse email já está cadastrado!";
+            } else {
+                dados.msg = "Ocorreu um erro interno. Tente novamente.";
+            }
+        }
+
+        if (resposta.ok) {
+
+            mostrarNotificacao(
+                dados.msg || "Funcionário cadastrado com sucesso!",
+                "sucesso"
+            );
+
+            setTimeout(() => {
+                window.location.href = "/equipe";
+            }, 1500);
+
+        } else {
+
+            mostrarNotificacao(
+                dados.msg || "Não foi possível cadastrar o funcionário.",
+                "erro"
+            );
+
+        }
+
+    } catch (erro) {
+
+        console.error("Erro:", erro);
+
+        mostrarNotificacao(
+            "Não foi possível comunicar com o servidor. Verifique sua conexão.",
+            "erro"
+        );
+
+    }
+
+});
+</script>
+</body>
+</html>

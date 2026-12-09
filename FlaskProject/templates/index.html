@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>OdontoPlus</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+        }
+
+        header{
+            background:#1e3a5f;
+            color:white;
+            padding:25px 60px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        header h1{
+            font-size:32px;
+        }
+
+        nav{
+            display:flex;
+            gap:15px;
+        }
+
+        .btn-login{
+            padding:12px 24px;
+            background:white;
+            color:#1e3a5f;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .btn-login:hover{
+            background:#e9ecef;
+        }
+
+        .btn-cadastro{
+            padding:12px 24px;
+            background:#4CAF50;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .btn-cadastro:hover{
+            background:#3d9142;
+        }
+
+        .hero{
+            min-height:85vh;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:70px;
+        }
+
+        .texto{
+            width:50%;
+        }
+
+        .texto h2{
+            font-size:56px;
+            color:#1e3a5f;
+            margin-bottom:25px;
+        }
+
+        .texto p{
+            font-size:22px;
+            color:#555;
+            line-height:1.8;
+            margin-bottom:40px;
+        }
+
+        .acoes{
+            display:flex;
+            gap:20px;
+        }
+
+        .acoes a{
+            text-decoration:none;
+            padding:18px 35px;
+            border-radius:10px;
+            font-size:18px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .entrar{
+            background:#1e3a5f;
+            color:white;
+        }
+
+        .entrar:hover{
+            background:#29598d;
+        }
+
+        .criar{
+            background:#4CAF50;
+            color:white;
+        }
+
+        .criar:hover{
+            background:#3d9142;
+        }
+
+        .imagem{
+            width:45%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .beneficios{
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            padding:60px;
+        }
+
+        .card{
+            background:white;
+            width:320px;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,.08);
+            text-align:center;
+        }
+
+        .card h3{
+            color:#1e3a5f;
+            margin-bottom:20px;
+        }
+
+        .card p{
+            color:#666;
+            line-height:1.7;
+        }
+
+        footer{
+            margin-top:50px;
+            background:#1e3a5f;
+            color:white;
+            text-align:center;
+            padding:25px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>
+        🦷 OdontoPlus
+    </h1>
+    <nav>
+        <a
+            href="/login_page"
+            class="btn-login"
+        >
+            Fazer Login
+        </a>
+        <a
+            href="/cadastro"
+            class="btn-cadastro"
+        >
+            Criar Conta
+        </a>
+    </nav>
+</header>
+<section class="hero">
+    <div class="texto">
+        <h2>
+            Organize sua clínica de forma simples e eficiente.
+        </h2>
+        <p>
+            Gerencie o seu consultório de odontologia!
+        </p>
+        <div class="acoes">
+            <a
+                href="/login_page"
+                class="entrar"
+            >
+                Entrar
+            </a>
+            <a
+                href="/cadastro"
+                class="criar"
+            >
+                Criar Conta
+            </a>
+        </div>
+    </div>
+    <div class="imagem">
+        <img src="/imagens/mama.png" alt="Dentistas">
+    </div>
+</section>
+<section class="beneficios">
+    <div class="card">
+        <h3>
+            📅 Agenda funcional
+        </h3>
+        <p>
+            Controle todas as suas consultas diariamente.
+        </p>
+    </div>
+    <div class="card">
+        <h3>
+            👥 Cadastro Completo
+        </h3>
+        <p>
+            Pacientes, dentistas e funcionários organizados com facilidade.
+        </p>
+    </div>
+    <div class="card">
+        <h3>
+            📋 Histórico
+        </h3>
+        <p>
+            Cadastre os atendimentos anteriores de cada paciente.
+        </p>
+    </div>
+</section>
+<footer>
+    OdontoPlus: Por Joana Alberti de Lima e Kalindi Goj Téj Ribeiro
+</footer>
+</body>
+</html>

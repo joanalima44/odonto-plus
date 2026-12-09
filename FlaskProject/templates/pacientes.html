@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Pacientes</title>
+<style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+        }
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:#1e3a5f;
+            position:fixed;
+            padding:30px;
+        }
+
+        .sidebar h2{
+            color:white;
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:15px;
+            margin-bottom:10px;
+            border-radius:8px;
+            transition:.3s;
+        }
+
+        .sidebar a:hover{
+            background:#29598d;
+        }
+
+        .conteudo{
+            margin-left:250px;
+            width:100%;
+            padding:40px;
+        }
+
+        .topo{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:30px;
+        }
+
+        h1{
+            color:#1e3a5f;
+        }
+
+        .conteudo h2{
+            color:#1e3a5f;
+            margin-top:40px;
+            margin-bottom:20px;
+        }
+
+        .botoes{
+            display:flex;
+            gap:15px;
+        }
+
+        .btn{
+            background:#1e3a5f;
+            color:white;
+            text-decoration:none;
+            padding:12px 20px;
+            border-radius:8px;
+            transition:.3s;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            background:#29598d;
+        }
+
+        table{
+            width:100%;
+            background:white;
+            border-collapse:collapse;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 5px 15px rgba(0,0,0,.08);
+        }
+
+        th{
+            background:#1e3a5f;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #ececec;
+        }
+
+        tr:hover{
+            background:#f8f8f8;
+        }
+
+        .busca{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            margin-bottom:20px;
+        }
+
+
+        .acoes{
+            display:flex;
+            justify-content:center;
+            gap:10px;
+        }
+
+        .btn-editar{
+            background:#3498db;
+            color:white;
+            padding:8px 12px;
+            border-radius:6px;
+            text-decoration:none;
+        }
+
+        .btn-ver{
+            background:#2ecc71;
+            color:white;
+            padding:8px 12px;
+            border-radius:6px;
+            text-decoration:none;
+        }
+
+        .btn-excluir{
+            background:#e74c3c;
+            color:white;
+            padding:8px 12px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .notificacao {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            min-width: 320px;
+            max-width: 400px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,.15);
+            z-index: 9999;
+            animation: aparecer .4s ease;
+            border-left: 5px solid;
+        }
+
+        .notificacao.sucesso {
+            border-color: #28a745;
+        }
+
+        .notificacao.erro {
+            border-color: #dc3545;
+        }
+
+        .notificacao.aviso {
+            border-color: #e0a800;
+        }
+
+        .notificacao .icone {
+            font-size: 25px;
+        }
+
+        .notificacao .mensagem {
+            flex: 1;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .notificacao .fechar {
+            width: auto;
+            padding: 0;
+            border: none;
+            background: none;
+            font-size: 20px;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .confirmacao {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .confirmacao-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,.2);
+        }
+
+        .confirmacao-card h3 {
+            color: #1e3a5f;
+            margin-bottom: 12px;
+        }
+
+        .confirmacao-card p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .confirmacao-acoes {
+            display: flex;
+            gap: 10px;
+        }
+
+        .confirmacao-acoes button {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-cancelar { background: #7f8c8d; }
+        .btn-confirmar { background: #e74c3c; }
+
+        .btn-cancelar:disabled,
+        .btn-confirmar:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes desaparecer {
+            to {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+</style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>🦷 OdontoPlus</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/pacientes">Pacientes</a>
+    <a href="/consultas_page">Consultas</a>
+    <a href="/cadastro_consulta">Nova Consulta</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/logout">Sair</a>
+</div>
+<div class="conteudo">
+    <div class="topo">
+        <h1>Pacientes</h1>
+        <a class="btn" href="/cadastro_paciente">
+            + Novo Paciente
+        </a>
+    </div>
+    <input
+        type="text"
+        id="pesquisa"
+        class="busca"
+        placeholder="Pesquisar paciente..."
+    >
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Data de Nascimento</th>
+                <th>Telefone</th>
+                <th>Email</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="tabelaPacientes">
+        {% for paciente in pacientes %}
+            <tr>
+                <td>{{ paciente.nome }}</td>
+                <td>{{ paciente.nascimento }}</td>
+                <td>{{ paciente.telefone }}</td>
+                <td>{{ paciente.email }}</td>
+                <td>
+                    <div class="acoes">
+                        <a
+                            class="btn-ver"
+                            href="/paciente/{{ paciente.id }}"
+                        >
+                            Ver
+                        </a>
+                        <a
+                            class="btn-editar"
+                            href="/editar_paciente/{{ paciente.id }}"
+                        >
+                            Editar
+                        </a>
+                        <button class="btn-excluir" onclick="confirmarExclusao({{ paciente.id }})">
+                            Excluir
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+<script>
+function mostrarNotificacao(mensagem, tipo = "sucesso") {
+    const antiga = document.querySelector(".notificacao");
+    if (antiga) antiga.remove();
+
+    const notificacao = document.createElement("div");
+    notificacao.className = "notificacao " + tipo;
+
+    const icone = document.createElement("span");
+    icone.className = "icone";
+
+    if (tipo === "aviso") {
+        icone.textContent = "⚠️";
+    } else if (tipo === "erro") {
+        icone.textContent = "❌";
+    } else {
+        icone.textContent = "✅";
+    }
+
+    const texto = document.createElement("div");
+    texto.className = "mensagem";
+    texto.textContent = mensagem;
+
+    const fechar = document.createElement("button");
+    fechar.className = "fechar";
+    fechar.textContent = "×";
+    fechar.onclick = () => notificacao.remove();
+
+    notificacao.appendChild(icone);
+    notificacao.appendChild(texto);
+    notificacao.appendChild(fechar);
+
+    document.body.appendChild(notificacao);
+
+    setTimeout(() => {
+        if (!notificacao.isConnected) return;
+
+        notificacao.style.animation = "desaparecer .4s ease forwards";
+        setTimeout(() => notificacao.remove(), 400);
+    }, 4000);
+}
+
+
+function confirmarExclusao(id) {
+    const antiga = document.querySelector(".confirmacao");
+    if (antiga) antiga.remove();
+
+    const modal = document.createElement("div");
+    modal.className = "confirmacao";
+
+    const card = document.createElement("div");
+    card.className = "confirmacao-card";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = "Confirmar exclusão";
+
+    const mensagem = document.createElement("p");
+    mensagem.textContent = "Deseja realmente excluir este paciente?";
+
+    const acoes = document.createElement("div");
+    acoes.className = "confirmacao-acoes";
+
+    const cancelar = document.createElement("button");
+    cancelar.className = "btn-cancelar";
+    cancelar.textContent = "Cancelar";
+    cancelar.onclick = () => modal.remove();
+
+    const confirmar = document.createElement("button");
+    confirmar.className = "btn-confirmar";
+    confirmar.textContent = "Excluir";
+
+    confirmar.onclick = async () => {
+        confirmar.disabled = true;
+        cancelar.disabled = true;
+        confirmar.textContent = "Excluindo...";
+
+        await deletarPaciente(id);
+        modal.remove();
+    };
+
+    acoes.appendChild(cancelar);
+    acoes.appendChild(confirmar);
+
+    card.appendChild(titulo);
+    card.appendChild(mensagem);
+    card.appendChild(acoes);
+
+    modal.appendChild(card);
+    document.body.appendChild(modal);
+}
+
+
+async function deletarPaciente(id) {
+    try {
+        const resposta = await fetch("/pacientes/" + id, {
+            method: "DELETE"
+        });
+
+        const dados = await resposta.json();
+
+        if (resposta.ok) {
+            mostrarNotificacao(
+                dados.msg || "Paciente excluído com sucesso!",
+                "sucesso"
+            );
+
+            setTimeout(() => location.reload(), 1200);
+
+        } else {
+            mostrarNotificacao(
+                dados.msg || "Erro ao excluir paciente!",
+                "erro"
+            );
+        }
+
+    } catch (erro) {
+        mostrarNotificacao(
+            "Erro de comunicação com o servidor!",
+            "erro"
+        );
+    }
+}
+
+
+document.getElementById("pesquisa").addEventListener("keyup", function() {
+    let filtro = this.value.toLowerCase();
+
+    let linhas = document.querySelectorAll("#tabelaPacientes tr");
+
+    linhas.forEach(function(linha) {
+        let texto = linha.innerText.toLowerCase();
+        linha.style.display = texto.includes(filtro) ? "" : "none";
+    });
+});
+</script>
+</body>
+</html>

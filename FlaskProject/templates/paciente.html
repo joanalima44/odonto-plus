@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>{{ paciente.nome }}</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f4f6f9;
+}
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#1e3a5f;
+    position:fixed;
+    padding:30px;
+}
+
+.sidebar h2{
+    color:white;
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+.sidebar a:hover{
+    background:#29598d;
+}
+
+.conteudo{
+    margin-left:250px;
+    width:100%;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    margin-bottom:30px;
+}
+
+.card h1{
+    color:#1e3a5f;
+    margin-bottom:20px;
+}
+
+.info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.item{
+    display:flex;
+    flex-direction:column;
+}
+
+.item strong{
+    color:#1e3a5f;
+    margin-bottom:5px;
+}
+
+.observacoes{
+    margin-top:20px;
+}
+
+.botoes{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+}
+
+.btn{
+    background:#1e3a5f;
+    color:white;
+    padding:12px 20px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+.btn:hover{
+    background:#29598d;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+th{
+    background:#1e3a5f;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+.status{
+    padding:5px 10px;
+    border-radius:20px;
+    color:white;
+}
+
+.agendada{
+    background:#3498db;
+}
+
+.finalizada{
+    background:#2ecc71;
+}
+
+.cancelada{
+    background:#e74c3c;
+}
+</style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>🦷 OdontoPlus</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/pacientes">Pacientes</a>
+    <a href="/consultas_page">Consultas</a>
+    <a href="/cadastro_consulta">Nova Consulta</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/logout">Sair</a>
+</div>
+<div class="conteudo">
+<div class="card">
+    <h1>
+        {{ paciente.nome }}
+    </h1>
+    <div class="info">
+        <div class="item">
+            <strong>
+                CPF
+            </strong>
+            {{ paciente.cpf }}
+        </div>
+        <div class="item">
+            <strong>
+                Data de nascimento
+            </strong>
+            {{ paciente.nascimento }}
+        </div>
+        <div class="item">
+            <strong>
+                Telefone
+            </strong>
+            {{ paciente.telefone }}
+        </div>
+        <div class="item">
+            <strong>
+                Email
+            </strong>
+            {{ paciente.email }}
+        </div>
+    </div>
+    <div class="observacoes">
+        <strong>
+            Observações
+        </strong>
+        <p>
+            {{ paciente.observacoes or "Nenhuma observação cadastrada." }}
+        </p>
+    </div>
+</div>
+<div class="botoes">
+<a href="/editar_paciente/{{ paciente.id }}" class="btn">
+    Editar Paciente
+</a>
+<a href="/cadastro_consulta" class="btn">
+    Nova Consulta
+</a>
+</div>
+</div>
+<div class="card">
+<h2 style="margin-bottom:20px;color:#1e3a5f;">
+Histórico de Consultas
+</h2>
+<table>
+<tr>
+<th>Data</th>
+<th>Hora</th>
+<th>Procedimento</th>
+<th>Status</th>
+</tr>
+{% for consulta in consultas %}
+<tr>
+<td>{{ consulta.data }}</td>
+<td>{{ consulta.hora }}</td>
+<td>{{ consulta.procedimento }}</td>
+<td>
+<span class="status {{ consulta.status|lower }}">
+{{ consulta.status }}
+</span>
+</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+</body>
+</html>

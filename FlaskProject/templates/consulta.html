@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+        }
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:#1e3a5f;
+            position:fixed;
+            padding:30px;
+        }
+
+        .sidebar h2{
+            color:white;
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:15px;
+            margin-bottom:10px;
+            border-radius:8px;
+            transition:.3s;
+        }
+
+        .sidebar a:hover{
+            background:#29598d;
+        }
+
+        .conteudo{
+            margin-left:250px;
+            width:100%;
+            padding:40px;
+        }
+
+        .card{
+            background:white;
+            border-radius:15px;
+            padding:35px;
+            margin-bottom:25px;
+            box-shadow:0 5px 15px rgba(0,0,0,.08);
+        }
+
+        h1{
+            color:#1e3a5f;
+            margin-bottom:25px;
+        }
+
+        h2{
+            color:#1e3a5f;
+            margin-bottom:20px;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:20px;
+        }
+
+        .info{
+            background:#f8fafc;
+            padding:15px;
+            border-radius:10px;
+        }
+
+        .titulo{
+            color:#7f8c8d;
+            font-size:13px;
+            margin-bottom:5px;
+        }
+
+        .valor{
+            font-size:17px;
+            font-weight:bold;
+            color:#1e3a5f;
+        }
+
+        .observacoes{
+            background:#f8fafc;
+            padding:20px;
+            border-radius:10px;
+            line-height:1.7;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#1e3a5f;
+            color:white;
+            padding:12px;
+            text-align:left;
+        }
+
+        td{
+            padding:12px;
+            border-bottom:1px solid #eee;
+        }
+
+        .botoes{
+            display:flex;
+            gap:15px;
+            margin-top:25px;
+        }
+
+        .editar{
+            background:#1e3a5f;
+            color:white;
+            text-decoration:none;
+            padding:14px 25px;
+            border-radius:8px;
+        }
+
+        .voltar{
+            background:#95a5a6;
+            color:white;
+            text-decoration:none;
+            padding:14px 25px;
+            border-radius:8px;
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>🦷 OdontoPlus</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/pacientes">Pacientes</a>
+    <a href="/consultas_page">Consultas</a>
+    <a href="/cadastro_consulta">Nova Consulta</a>
+    <a href="/equipe">Equipe</a>
+    <a href="/logout">Sair</a>
+</div>
+<div class="conteudo">
+<div class="card">
+<h1>
+    Consulta
+</h1>
+<div class="grid">
+<div class="info">
+<div class="titulo">
+    Data
+</div>
+<div class="valor">
+    {{ consulta.data }}
+</div>
+</div>
+<div class="info">
+<div class="titulo">
+    Hora
+</div>
+<div class="valor">
+    {{ consulta.hora }}
+</div>
+</div>
+<div class="info">
+<div class="titulo">
+    Status
+</div>
+<div class="valor">
+    {{ consulta.status }}
+</div>
+</div>
+<div class="info">
+<div class="titulo">
+    Procedimento
+</div>
+<div class="valor">
+    {{ consulta.procedimento }}
+</div>
+</div>
+<div class="info">
+<div class="titulo">
+    Dentista
+</div>
+<div class="valor">
+    {{ consulta.dentista.nome }}
+</div>
+</div>
+<div class="info">
+<div class="titulo">
+    Paciente
+</div>
+<div class="valor">
+    {{ consulta.paciente.nome }}
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<h2>
+    Paciente
+</h2>
+<div class="grid">
+<div class="info">
+<div class="titulo">
+    Nome
+</div>
+<div class="valor">
+    {{ consulta.paciente.nome }}
+</div>
+</div>
+<div class="info">
+<div class="titulo">
+    CPF
+</div>
+<div class="valor">
+    {{ consulta.paciente.cpf }}
+</div>
+</div>
+<div class="info">
+<div class="titulo">
+    Telefone
+</div>
+<div class="valor">
+    {{ consulta.paciente.telefone }}
+</div>
+</div>
+<div class="info">
+<div class="titulo">
+    Email
+</div>
+<div class="valor">
+    {{ consulta.paciente.email }}
+</div>
+</div>
+</div>
+<br>
+<a
+    href="/paciente/{{ consulta.paciente.id }}"
+    class="editar"
+>
+    Ver Perfil Completo
+</a>
+</div>
+    <div class="card">
+    <h2>
+        Observações
+    </h2>
+    <div class="observacoes">
+        {% if consulta.observacoes %}
+            {{ consulta.observacoes }}
+        {% else %}
+            Nenhuma observação cadastrada.
+        {% endif %}
+    </div>
+</div>
+<div class="card">
+    <h2>
+        Histórico do Paciente
+    </h2>
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    Data
+                </th>
+                <th>
+                    Hora
+                </th>
+                <th>
+                    Procedimento
+                </th>
+                <th>
+                    Status
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in historico %}
+            <tr>
+                <td>
+                    {{ c.data }}
+                </td>
+                <td>
+                    {{ c.hora }}
+                </td>
+                <td>
+                    {{ c.procedimento }}
+                </td>
+                <td>
+                    {{ c.status }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div class="botoes">
+    <a
+        href="/editar_consulta/{{ consulta.id }}"
+        class="editar"
+    >
+        Editar Consulta
+    </a>
+    <a
+        href="/consultas_page"
+        class="voltar"
+    >
+        ← Voltar
+    </a>
+</div>
+</div>
+</body>
+</html>
